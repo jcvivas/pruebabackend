@@ -13,12 +13,14 @@ public class ProductoApp : IProductoApp
     private readonly IMapper _mapper;
     private readonly ILogger<ProductoApp> _logger;
     private readonly IProductoRepositorio _repo;
+    private readonly ICategoriaApp _categoriaApp;
 
-    public ProductoApp(IMapper mapper, ILogger<ProductoApp> logger, IProductoRepositorio repo)
+    public ProductoApp(IMapper mapper, ILogger<ProductoApp> logger, IProductoRepositorio repo, ICategoriaApp categoriaApp)
     {
         _mapper = mapper;
         _logger = logger;
         _repo = repo;
+        _categoriaApp = categoriaApp;
     }
 
     public async Task<List<ProductoDto>> BuscarProductosAsync(string? texto, CancellationToken ct = default)
@@ -54,6 +56,8 @@ public class ProductoApp : IProductoApp
 
         var entidad = _mapper.Map<Producto>(body);
         entidad.UsuarioCreacion = usuario;
+
+        await _categoriaApp.GetCategoriaPorIdAsync(body.IdCategoria, ct);
 
         var id = await _repo.InsertarAsync(entidad, ct);
 

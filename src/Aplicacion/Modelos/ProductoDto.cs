@@ -24,7 +24,7 @@ namespace Aplicacion.Modelos
         public string Nombre { get; set; } = string.Empty;
         public string? Descripcion { get; set; }
         public string? Marca { get; set; }
-        public int? IdCategoria { get; set; }
+        public int IdCategoria { get; set; }
         public string? UrlImagen { get; set; }
         public bool Activo { get; set; } = true;
     }

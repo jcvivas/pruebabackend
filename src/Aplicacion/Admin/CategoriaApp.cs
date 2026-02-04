@@ -77,6 +77,7 @@ public class CategoriaApp : ICategoriaApp
     {
         _logger.LogsInit("App", "ActualizarCategoria", body);
 
+
         var entidad = _mapper.Map<Categoria>(body);
 
         var ok = await _repo.ActualizarAsync(entidad, ct);
